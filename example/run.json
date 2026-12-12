@@ -1,0 +1,45 @@
+{
+  "split_counts": {
+    "train": 252,
+    "valid": 89,
+    "test": 90,
+    "bolivia": 15
+  },
+  "events": [
+    "Bolivia",
+    "Ghana",
+    "India",
+    "Mekong",
+    "Nigeria",
+    "Pakistan",
+    "Paraguay",
+    "Somalia",
+    "Spain",
+    "Sri-Lanka",
+    "USA"
+  ],
+  "epochs": 8,
+  "seed": 42,
+  "chip_shape": [
+    128,
+    128
+  ],
+  "device": "cpu",
+  "cirrus_proxy_threshold_reflectance": 0.01080000028014183,
+  "example_chip": "Bolivia_290290",
+  "selected_models": {
+    "Radar U-Net": {
+      "selected_epoch": 6,
+      "threshold": 0.3
+    },
+    "Optical U-Net": {
+      "selected_epoch": 8,
+      "threshold": 0.6
+    },
+    "Fusion U-Net": {
+      "selected_epoch": 8,
+      "threshold": 0.3
+    }
+  },
+  "torch": "2.12.0+cu130"
+}

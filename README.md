@@ -1,6 +1,36 @@
-# Surface-water mapping during floods
+<p align="center">
+  <img src="assets/flood-mapping-cover.webp" width="100%" alt="Concept illustration of satellite radar mapping newly inundated land alongside a river">
+  <br><sub>AI-generated cover illustration. <a href="#satellite-and-holdout-animations">View the real benchmark animations</a>.</sub>
+</p>
 
-Can combining Sentinel-1 radar with Sentinel-2 optical imagery improve a water map on a flood event the model has never seen? This project benchmarks that question on the public Sen1Floods11 hand-labeled dataset.
+# Flood Mapping at 10 m with Sentinel-1 and Terrain Data
+
+A reproducible Earth observation project for identifying newly inundated land from paired Sentinel-1 scenes. The repository includes an aligned-scene mapping command, reference labels that distinguish floodwater from permanent water, and separate events for training, validation, and testing.
+
+## Results on eight new holdout events
+
+The expanded experiment used **103 native 10 m GEOID-Flood tiles from 38 activations**, with **21.3 million eligible test pixels** from eight activations excluded from training and model selection.
+
+| Model | Equal-event flood IoU | Pooled flood IoU | Flood precision | Flood recall |
+| --- | ---: | ---: | ---: | ---: |
+| Previous radar | 0.309 | 0.343 | 64.2% | 42.4% |
+| Expanded radar | 0.228 | 0.228 | 27.9% | 55.4% |
+| Radar and terrain context | 0.327 | 0.357 | 54.6% | 50.8% |
+
+The terrain-context model improved mean flood-mask overlap by 0.018 and won on three of eight events. An agreement cutoff selected on validation data achieved 68.7% precision and 48.5% recall on the test events. These results support benchmarking and analyst review. Performance varies widely with the event.
+
+[Full expanded benchmark](example/expanded/RESULTS.md) · [Per-event scores](example/expanded/event_metrics.csv) · [Validation-only alert cutoff](example/expanded/alert_operating_point.json)
+
+## Satellite and holdout animations
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="assets/radar-to-flood-map.gif" width="100%" alt="Animated before and after Sentinel-1 radar panels, model flood mask, and comparison with reference flood labels for an Australian holdout tile"><br><strong>From radar to a flood map</strong></td>
+    <td width="50%" align="center"><img src="assets/eight-event-benchmark.gif" width="100%" alt="Animated comparison of previous radar and radar plus terrain flood IoU on eight unseen events"><br><strong>Results across eight unseen events</strong></td>
+  </tr>
+</table>
+
+The radar loop shows Australia tile `EMSR586-2-9`, observed on 10 July 2021 and 5 July 2022, with a fixed model prediction and the supplied 4 July 2022 flood reference. The benchmark loop shows measured results for all eight events, including those where terrain context reduced IoU. Images contain modified Copernicus Sentinel data 2021–2022. [GEOID-Flood source and licensing](https://huggingface.co/datasets/links-ads/geoid-flood) · [Cover generation prompts](assets/image-prompts.md)
 
 ## Native 10 m flood-only benchmark
 

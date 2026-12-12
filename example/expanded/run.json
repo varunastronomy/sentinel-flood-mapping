@@ -1,0 +1,89 @@
+{
+  "manifest_sha256": "011515a40aa85c5bc7a8afbbd97d381b495bf911f279a47e86cd2549ea65d4b9",
+  "prior_model_sha256": "f7040c40dec1978b1db73d04b245b845e338050dc98d8987d15a8816f76c2500",
+  "seed": 42,
+  "tiles": {
+    "train": 64,
+    "val": 15,
+    "test": 24
+  },
+  "events": {
+    "train": [
+      "EMSR165",
+      "EMSR184",
+      "EMSR188",
+      "EMSR199",
+      "EMSR203",
+      "EMSR258",
+      "EMSR265",
+      "EMSR277",
+      "EMSR326",
+      "EMSR332",
+      "EMSR352",
+      "EMSR424",
+      "EMSR429",
+      "EMSR479",
+      "EMSR559",
+      "EMSR568",
+      "EMSR692",
+      "EMSR728",
+      "EMSR756",
+      "EMSR772",
+      "EMSR773",
+      "EMSR774",
+      "EMSR779",
+      "EMSR838"
+    ],
+    "val": [
+      "EMSR251",
+      "EMSR314",
+      "EMSR333",
+      "EMSR639",
+      "EMSR706",
+      "EMSR799"
+    ],
+    "test": [
+      "EMSR275",
+      "EMSR419",
+      "EMSR586",
+      "EMSR848",
+      "EMSR861",
+      "EMSR864",
+      "EMSR866",
+      "EMSR868"
+    ]
+  },
+  "train_samples": {
+    "expanded_radar": {
+      "samples": 314226,
+      "flood_samples": 90189,
+      "features": 7
+    },
+    "radar_terrain_context": {
+      "samples": 314226,
+      "flood_samples": 90189,
+      "features": 25
+    }
+  },
+  "thresholds": {
+    "expanded_radar": 0.35,
+    "radar_terrain_context": 0.6,
+    "prior_radar": 0.6
+  },
+  "validation": {
+    "expanded_radar": {
+      "equal_event_iou": 0.17118425976758805,
+      "events": 5
+    },
+    "radar_terrain_context": {
+      "equal_event_iou": 0.29434460511247673,
+      "events": 5
+    }
+  },
+  "equal_event_iou": {
+    "prior_radar": 0.3091594810898838,
+    "expanded_radar": 0.22798571685156538,
+    "radar_terrain_context": 0.3271681702904136
+  },
+  "runtime_seconds": 223.4458996400001
+}

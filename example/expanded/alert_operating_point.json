@@ -1,0 +1,87 @@
+{
+  "purpose": "Secondary analyst-review operating point selected using validation only",
+  "validation_selected": {
+    "method": "agreement",
+    "cutoff": 0.45,
+    "precision": 0.8284392047554345,
+    "recall": 0.4898097176202527,
+    "alert_pixels": 543883,
+    "events_with_at_least_ten_alerts": 6,
+    "target_precision": 0.8,
+    "target_met_on_validation": true
+  },
+  "test": {
+    "precision": 0.6868654732966474,
+    "recall": 0.4850154125346702,
+    "alert_pixels": 1207002,
+    "matched_flood_pixels": 829048,
+    "reference_flood_pixels": 1709323,
+    "eligible_pixels": 21292259
+  },
+  "per_event": {
+    "EMSR586": {
+      "precision": 0.9592554991539763,
+      "recall": 0.5892724644355747,
+      "alert_pixels": 192075,
+      "matched_flood_pixels": 184249,
+      "reference_flood_pixels": 312672,
+      "eligible_pixels": 3038552
+    },
+    "EMSR419": {
+      "precision": 0.018870778655977007,
+      "recall": 0.06949860724233983,
+      "alert_pixels": 105772,
+      "matched_flood_pixels": 1996,
+      "reference_flood_pixels": 28720,
+      "eligible_pixels": 1997463
+    },
+    "EMSR275": {
+      "precision": 0.7695151240135911,
+      "recall": 0.7484297378321502,
+      "alert_pixels": 180706,
+      "matched_flood_pixels": 139056,
+      "reference_flood_pixels": 185797,
+      "eligible_pixels": 2736386
+    },
+    "EMSR848": {
+      "precision": 0.8238183974250382,
+      "recall": 0.07020630229483718,
+      "alert_pixels": 41321,
+      "matched_flood_pixels": 34041,
+      "reference_flood_pixels": 484871,
+      "eligible_pixels": 2783386
+    },
+    "EMSR861": {
+      "precision": 0.06185349377242981,
+      "recall": 0.14858012170385396,
+      "alert_pixels": 4737,
+      "matched_flood_pixels": 293,
+      "reference_flood_pixels": 1972,
+      "eligible_pixels": 2335905
+    },
+    "EMSR866": {
+      "precision": 0.8774417367759404,
+      "recall": 0.7178642773789039,
+      "alert_pixels": 82728,
+      "matched_flood_pixels": 72589,
+      "reference_flood_pixels": 101118,
+      "eligible_pixels": 2955820
+    },
+    "EMSR864": {
+      "precision": 0.8865940763785277,
+      "recall": 0.6654911370627804,
+      "alert_pixels": 315010,
+      "matched_flood_pixels": 279286,
+      "reference_flood_pixels": 419669,
+      "eligible_pixels": 2411148
+    },
+    "EMSR868": {
+      "precision": 0.41291677937699584,
+      "recall": 0.6735547609223858,
+      "alert_pixels": 284653,
+      "matched_flood_pixels": 117538,
+      "reference_flood_pixels": 174504,
+      "eligible_pixels": 3033599
+    }
+  }
+}

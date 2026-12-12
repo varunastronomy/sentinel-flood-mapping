@@ -27,7 +27,7 @@ EVENTS = {
     ("test", MAIN): ("EMSR279", "EMSR470", "EMSR514", "EMSR438"),
     ("test", HELDOUT): ("EMSR857", "EMSR865", "EMSR870", "EMSR871"),
 }
-MEMBER_PATTERN = re.compile(r"^(EMSR\d+-\d+-\d+)_(s1rtc_(?:pre|post)|s2l2a_pre|cloudmask_pre|label)(?:_\d+T\d+)?\.tif$")
+MEMBER_PATTERN = re.compile(r"^(EMSR\d+-\d+-\d+)_(s1rtc_(?:pre|post)|s2l2a_pre|cloudmask_pre|label|dem)(?:_\d+T\d+)?\.tif$")
 LAYERS = ("s1rtc_pre", "s1rtc_post", "s2l2a_pre", "cloudmask_pre", "label")
 LOCAL = threading.local()
 
@@ -51,14 +51,14 @@ def catalog(path, target):
     return target
 
 
-def members_for(index, candidates):
+def members_for(index, candidates, layers=LAYERS):
     index_map = {}
     for shard in index["shards"]:
         tree = shard["path"].split("/", 1)[0]
         for member, bounds in zip(shard["members"], shard["member_index"], strict=True):
             name = member.rsplit("/", 1)[-1]
             match = MEMBER_PATTERN.match(name)
-            if match and (tree, match[1]) in candidates:
+            if match and match[2] in layers and (tree, match[1]) in candidates:
                 key = tree, match[1], match[2]
                 if key in index_map:
                     raise ValueError(f"Duplicate raster index {key}")

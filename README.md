@@ -2,7 +2,56 @@
 
 Can combining Sentinel-1 radar with Sentinel-2 optical imagery improve a water map on a flood event the model has never seen? This project benchmarks that question on the public Sen1Floods11 hand-labeled dataset.
 
-## First benchmark
+## Native 10 m flood-only benchmark
+
+The upgrade uses **GEOID-Flood v1.1**. It learns to identify newly inundated land from paired Sentinel-1 RTC scenes. The reference labels distinguish background, permanent water, and floodwater. The optional optical input is a **pre-event Sentinel-2 reference** with an independent cloud and shadow mask. This tests the value of pre-event optical context.
+
+The sample includes **38 native 1024 × 1024 tiles from 19 flood activations**. Eight activations are used for training, three for threshold selection, and eight for testing, including four from the dataset's later holdout collection. The test set contains 14.58 million reference-labeled pixels. Within each activation, the downloader selects two tiles from five seeded, eligible candidates. One favors flood pixels and one favors cloud or shadow coverage. The results describe this deliberately selected sample.
+
+| Method | Flood IoU on classified pixels | Equal-event mean IoU | Coverage |
+| --- | ---: | ---: | ---: |
+| Radar change rule | 0.487 | 0.237 | 97.7% |
+| Learned radar | 0.541 | 0.262 | 97.7% |
+| Fusion with radar fallback | 0.549 | 0.262 | 97.7% |
+
+On the same clear-reference pixels, the pre-event optical control scored 0.126 pooled IoU, radar scored 0.569, and fusion scored 0.579. On pixels marked as cloud or shadow in the optical reference, radar fallback covered 99.6% of the labeled area and reached 0.365 IoU. Across the four later events, radar alone reached 0.680 pooled IoU and the routed model reached 0.633. These results show the importance of evaluating by event and retaining a radar-only baseline.
+
+![Flood IoU for the eight held-out activations](example/flood-only/event-iou.png)
+
+![Native 10 m SAR input, reference labels, model predictions, and quality layers](example/flood-only/native-flood-examples.png)
+
+[Event metrics](example/flood-only/event_metrics.csv) · [Tile metrics](example/flood-only/tile_metrics.csv) · [Selection manifest](example/flood-only/selection.json) · [Run details](example/flood-only/run.json)
+
+The Guyana example verified optical-to-radar fallback on 696,144 cloud or shadow pixels. The second example verified radar-only operation when optical imagery is absent. Both output masks reproduced the corresponding benchmark confusion counts and preserved their native projection and grid. [Guyana quality report](example/flood-only/guyana-demo-quality.json) · [Radar-only quality report](example/flood-only/mozambique-radar-demo-quality.json)
+
+### Reproduce the 10 m benchmark
+
+Install the repository requirements before running the commands. Preparation downloads only selected, checksum-verified GeoTIFFs and caches them for retries. The reported run transferred about 718 MB of imagery.
+
+```bash
+python prepare_geoid.py
+python benchmark_geoid.py
+python -m unittest discover -s tests -v
+```
+
+### Map a new scene
+
+Supply co-registered, north-up 10 m GeoTIFFs with a projected CRS. Pre- and post-event Sentinel-1 inputs must contain terrain-corrected VV and VH in bands 1 and 2. Radar defaults to linear backscatter. Use `--radar-units db` for calibrated decibel rasters. With optical input, supply the pre-event green, red, NIR, and SWIR1 bands plus a cloud mask coded 0 clear, 1 thick cloud, 2 thin cloud, and 3 shadow. Adjust `--optical-bands` and `--optical-scale` for other aligned optical stacks. Dates and geocoding come from upstream scene preparation.
+
+```bash
+python map_flood.py --model runs/flood-only/models.joblib \
+  --pre-radar data/geoid-10m/tiles/EMSR514-1-21/s1rtc_pre.tif \
+  --post-radar data/geoid-10m/tiles/EMSR514-1-21/s1rtc_post.tif \
+  --pre-optical data/geoid-10m/tiles/EMSR514-1-21/s2l2a_pre.tif \
+  --cloud-mask data/geoid-10m/tiles/EMSR514-1-21/cloudmask_pre.tif \
+  --out runs/my-flood-map
+```
+
+Omit both optical arguments for radar-only operation. Load a trusted model bundle from your own benchmark run. The command writes `flood.tif` with values 0, 1, and 255 for non-flood, predicted flood, and unobserved. The accompanying `score.tif` contains uncalibrated classifier scores. The `quality.tif` flags radar fallback, scores near the threshold, and cloud or missing optical data. The `quality.json` report records coverage and runtime. The flags support analyst review. The large event-to-event variations still limit operational use.
+
+[GEOID-Flood dataset and labels](https://huggingface.co/datasets/links-ads/geoid-flood) · [GEOID-Flood paper](https://arxiv.org/abs/2608.02315). Example imagery contains modified Copernicus Sentinel data, with imagery and reference layers distributed by GEOID-Flood under CC BY 4.0.
+
+## Original surface-water benchmark
 
 All **446 hand-labeled chips** were processed. The table reports water IoU. A higher value indicates better water-pixel overlap.
 

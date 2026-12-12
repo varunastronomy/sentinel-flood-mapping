@@ -1,0 +1,29 @@
+{
+  "feature_schema": "geoid-rtc-prepost-v1",
+  "model_sha256": "f7040c40dec1978b1db73d04b245b845e338050dc98d8987d15a8816f76c2500",
+  "crs": "EPSG:32736",
+  "shape": [
+    1024,
+    1024
+  ],
+  "resolution_metres": 10,
+  "pre_radar": "data/geoid-10m/tiles/EMSR857-6-39/s1rtc_pre.tif",
+  "post_radar": "data/geoid-10m/tiles/EMSR857-6-39/s1rtc_post.tif",
+  "pre_optical": null,
+  "cloud_mask": null,
+  "uncertain_score_margin": 0.1,
+  "thresholds": {
+    "radar": 0.6,
+    "fusion": 0.8
+  },
+  "total_pixels": 1048576,
+  "predicted_pixels": 955855,
+  "predicted_flood_pixels": 508372,
+  "radar_fallback_pixels": 955855,
+  "cloud_or_shadow_pixels": 0,
+  "optical_unavailable_pixels": 955855,
+  "near_threshold_pixels": 200087,
+  "fusion_pixels": 0,
+  "coverage": 0.9115743637084961,
+  "runtime_seconds": 3.6027867840000454
+}

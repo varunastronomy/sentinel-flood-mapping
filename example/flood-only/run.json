@@ -1,0 +1,60 @@
+{
+  "label": "GEOID-Flood v1.1 class 2; permanent water is class 1, out-of-map is 255",
+  "resolution_metres": 10,
+  "tile_counts": {
+    "train": 16,
+    "val": 6,
+    "test": 16
+  },
+  "events_by_split": {
+    "train": [
+      "EMSR184",
+      "EMSR199",
+      "EMSR203",
+      "EMSR265",
+      "EMSR479",
+      "EMSR559",
+      "EMSR772",
+      "EMSR838"
+    ],
+    "val": [
+      "EMSR251",
+      "EMSR639",
+      "EMSR799"
+    ],
+    "test": [
+      "EMSR279",
+      "EMSR438",
+      "EMSR470",
+      "EMSR514",
+      "EMSR857",
+      "EMSR865",
+      "EMSR870",
+      "EMSR871"
+    ]
+  },
+  "train_pixels_by_mode": {
+    "radar": 87574,
+    "optical_reference": 87418,
+    "fusion": 87355
+  },
+  "thresholds": {
+    "radar": 0.6,
+    "optical_reference": 0.15,
+    "fusion": 0.8
+  },
+  "radar_change_rule": [
+    -19,
+    6
+  ],
+  "validation_iou": {
+    "radar": 0.19291829486879752,
+    "optical_reference": 0.01547696810097415,
+    "fusion": 0.0404663984770662,
+    "radar_change": 0.10229044552883089
+  },
+  "seed": 42,
+  "manifest_sha256": "77c07ce76f2ac98fa784ac23a19ddda3c293c7d917cd0b1bc34240b13ce132cc",
+  "sklearn": "1.8.0",
+  "elapsed_seconds": 62.51251778400001
+}

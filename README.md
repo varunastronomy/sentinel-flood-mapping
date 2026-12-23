@@ -1,3 +1,9 @@
+<!-- PORTFOLIO_VISUAL_START -->
+<p align="center">
+  <img src="assets/portfolio-header.gif" width="960" alt="Sentinel-1 Flood Mapping · Map flood extent at 10 m with terrain features and event holdouts.">
+</p>
+<!-- PORTFOLIO_VISUAL_END -->
+
 <p align="center">
   <img src="assets/flood-mapping-cover.webp" width="100%" alt="Concept illustration of satellite radar mapping newly inundated land alongside a river">
   <br><sub>AI-generated cover illustration. <a href="#satellite-and-holdout-animations">View the real benchmark animations</a>.</sub>
